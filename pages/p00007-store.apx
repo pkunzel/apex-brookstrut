@@ -61,7 +61,12 @@ page 7 (
 
     region store (
         name: Store
-        type: staticContent
+        type: form
+        source {
+            location: localDatabase
+            tableName: OOW_DEMO_STORES
+            includeRowidColumn: true
+        }
         layout {
             sequence: 10
             slot: body
@@ -79,6 +84,14 @@ page 7 (
         advanced {
             htmlDomId: storeForm
         }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
+        }
     )
 
     pageItem P7_ID (
@@ -89,9 +102,10 @@ page 7 (
             slot: regionBody
         }
         source {
-            type: databaseColumn
-            databaseColumn: ID
-            used: always
+            formRegion: @store
+            column: ID
+            dataType: number
+            primaryKey: true
         }
         security {
             sessionStateProtection: checksumRequiredSessionLevel
@@ -128,9 +142,9 @@ page 7 (
             cssClasses: mnw180
         }
         source {
-            type: databaseColumn
-            databaseColumn: REGION_ID
-            used: always
+            formRegion: @store
+            column: REGION_ID
+            dataType: number
         }
     )
 
@@ -159,9 +173,9 @@ page 7 (
             maxLength: 255
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_ADDRESS
-            used: always
+            formRegion: @store
+            column: STORE_ADDRESS
+            dataType: varchar2
         }
     )
 
@@ -190,9 +204,9 @@ page 7 (
             maxLength: 50
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_CITY
-            used: always
+            formRegion: @store
+            column: STORE_CITY
+            dataType: varchar2
         }
     )
 
@@ -255,9 +269,9 @@ page 7 (
             slot: regionBody
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_LAT
-            used: always
+            formRegion: @store
+            column: STORE_LAT
+            dataType: number
         }
         security {
             sessionStateProtection: checksumRequiredSessionLevel
@@ -275,9 +289,9 @@ page 7 (
             slot: regionBody
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_LNG
-            used: always
+            formRegion: @store
+            column: STORE_LNG
+            dataType: number
         }
         security {
             sessionStateProtection: checksumRequiredSessionLevel
@@ -309,14 +323,14 @@ page 7 (
             maxLength: 255
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_NAME
-            used: always
+            formRegion: @store
+            column: STORE_NAME
+            dataType: varchar2
         }
     )
 
     pageItem P7_STORE_OPEN_DATE (
-        type: datePickerJquery
+        type: datePicker
         label {
             label: Store Opened On
             alignment: left
@@ -337,9 +351,9 @@ page 7 (
             maxLength: 4000
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_OPEN_DATE
-            used: always
+            formRegion: @store
+            column: STORE_OPEN_DATE
+            dataType: timestampWithLocalTimeZone
         }
         default {
             type: sqlQuerySingleValue
@@ -373,9 +387,9 @@ page 7 (
             maxLength: 50
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_STATE
-            used: always
+            formRegion: @store
+            column: STORE_STATE
+            dataType: varchar2
         }
     )
 
@@ -409,9 +423,9 @@ page 7 (
             cssClasses: mnw180
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_TYPE
-            used: always
+            formRegion: @store
+            column: STORE_TYPE
+            dataType: varchar2
         }
     )
 
@@ -441,9 +455,9 @@ page 7 (
             maxLength: 12
         }
         source {
-            type: databaseColumn
-            databaseColumn: STORE_ZIP
-            used: always
+            formRegion: @store
+            column: STORE_ZIP
+            dataType: varchar2
         }
     )
 
@@ -510,11 +524,13 @@ page 7 (
             ]
         }
         behavior {
-            action: redirectUrl
-            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
             executeValidations: false
             warnOnUnsavedChanges: doNotCheck
             databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
         }
         serverSideCondition {
             type: itemIsNotNull
@@ -606,12 +622,8 @@ page 7 (
 
     process fetch-row-from-oow-demo-stores (
         name: Fetch Row from OOW_DEMO_STORES
-        type: autoRowFetch
-        source {
-            tableName: OOW_DEMO_STORES
-            pkColumn: ID
-            pkItem: P7_ID
-        }
+        type: formInitialization
+        formRegion: @store
         execution {
             sequence: 10
             point: afterHeader
@@ -623,13 +635,8 @@ page 7 (
 
     process process-row-of-oow-demo-stores (
         name: Process Row of OOW_DEMO_STORES
-        type: autoRowProcessing
-        target {
-            tableName: OOW_DEMO_STORES
-            pkColumn: ID
-            pkItem: P7_ID
-            returnKeyIntoItem: P7_ID
-        }
+        type: formAutoRowProcessing
+        formRegion: @store
         execution {
             sequence: 20
         }

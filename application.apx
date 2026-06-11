@@ -28,10 +28,6 @@ app BROOKSTRUT (
     userInterface {
         currentTheme: @universal-theme
     }
-    javaScript {
-        includeLegacyJavascript: 18
-        includeJqueryMigrate: true
-    }
     authentication {
         scheme: @apex-accounts
         publicUser: APEX_PUBLIC_USER
@@ -43,13 +39,11 @@ app BROOKSTRUT (
     }
     security {
         deepLinking: true
-        referrerPolicy: strictOriginWhenCrossOrigin
         runtimeApiUsage: modifyThisApp
     }
     sessionStateProtection {
-        allowUrlsCreatedAfter: 1999-08-04T00:00:00
-        bookmarkHashFunction: sha1
-        checksumSalt: 37FEB2C9022D01DA387D1F55A9135263A65396CA4B2902FDAAF18B0E3E2C24DD
+        allowUrlsCreatedAfter: 2026-06-11T14:51:16
+        checksumSalt: 25D646A632337C047603C0B41CE95A3AE0DE32582169B6CB433FA58E5994C59A
         acceptPre202UrlChecksums: false
     }
     sessionManagement {
@@ -73,7 +67,6 @@ app BROOKSTRUT (
     }
     advanced {
         passEcid: false
-        modernizeApp: true
         copyrightBanner:
             ```
             Name: #APP_NAME#

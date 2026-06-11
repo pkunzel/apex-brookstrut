@@ -118,6 +118,13 @@ page 51 (
             naturalLanguageSupport: true
             reportContext: Report provides sales of products by store, and stores are grouped by geographic region.
         }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            rowsPerPage: false
+            savePublicReport: true
+        }
         advanced {
             savedReportMappingIdentifier: 12014204872062923921
         }

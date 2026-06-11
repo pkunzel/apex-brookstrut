@@ -76,6 +76,7 @@ page 5 (
                        sum(nvl(quantity,0)*nvl(item_price,0)) sales,
                        count(*) transactions
                 from oow_demo_sales_history sh
+                order by 1
                 
                 ```
         }
@@ -113,8 +114,14 @@ page 5 (
             layout {
                 sequence: 10
             }
+            accessibility {
+                valueIdentifiesRow: true
+            }
             appearance {
                 formatMask: FML999G999G999G999G990
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -131,6 +138,9 @@ page 5 (
             appearance {
                 formatMask: 999G999G999G999G999G999G990
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column UNITS_SOLD (
@@ -142,8 +152,14 @@ page 5 (
             layout {
                 sequence: 20
             }
+            accessibility {
+                valueIdentifiesRow: true
+            }
             appearance {
                 formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -248,8 +264,46 @@ page 5 (
             icon: fa-gear
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
         }
+
+        triggerAction native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    begin
+                    oow_demo_gen_data_pkg.exec_n_transactions(1);
+                    end;
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        triggerAction native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @sales-over-time
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+        triggerAction native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @sales-dashboard
+            }
+            execution {
+                sequence: 40
+            }
+        )
+
     )
 
     button refresh (
@@ -270,8 +324,31 @@ page 5 (
             icon: fa-undo
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
         }
+
+        triggerAction native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @sales-dashboard
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        triggerAction native-refresh-2 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @sales-over-time
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
     )
 
     button up (
@@ -297,124 +374,6 @@ page 5 (
             }
             warnOnUnsavedChanges: doNotCheck
         }
-    )
-
-    dynamicAction gen-xaction-refresh-content (
-        name: gen xaction refresh content
-        execution {
-            sequence: 10
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @generate-transaction
-        }
-
-        action native-execute-plsql-code (
-            action: executeServerSideCode
-            settings {
-                plsqlCode:
-                    ```plsql
-                    begin
-                    oow_demo_gen_data_pkg.exec_n_transactions(1);
-                    end;
-                    ```
-            }
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
-        action native-refresh (
-            action: refresh
-            affectedElements {
-                selectionType: region
-                region: @sales-over-time
-            }
-            execution {
-                sequence: 20
-                fireOnInit: false
-            }
-        )
-
-        action native-refresh-2 (
-            action: refresh
-            affectedElements {
-                selectionType: region
-                region: @sales-dashboard
-            }
-            execution {
-                sequence: 40
-                fireOnInit: false
-            }
-        )
-
-    )
-
-    dynamicAction generate-orders (
-        name: Generate Orders
-        execution {
-            sequence: 20
-        }
-        when {
-            selectionType: items
-            items: P5_AUTO_GENERATE
-        }
-
-        action native-execute-plsql-code (
-            action: executeServerSideCode
-            settings {
-                plsqlCode:
-                    ```plsql
-                    begin
-                    oow_demo_gen_data_pkg.generate_transaction;
-                    end;
-                    ```
-            }
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
-    )
-
-    dynamicAction refresh-regions (
-        name: refresh regions
-        execution {
-            sequence: 30
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @refresh
-        }
-
-        action native-refresh (
-            action: refresh
-            affectedElements {
-                selectionType: region
-                region: @sales-dashboard
-            }
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
-        action native-refresh-2 (
-            action: refresh
-            affectedElements {
-                selectionType: region
-                region: @sales-over-time
-            }
-            execution {
-                sequence: 20
-                fireOnInit: false
-            }
-        )
-
     )
 
 )

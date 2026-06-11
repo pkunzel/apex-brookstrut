@@ -92,7 +92,11 @@ page 27 (
         genAI {
             naturalLanguageSupport: true
         }
+        searchBar {
+            rowsPerPageSelector: true
+        }
         actionsMenu {
+            rowsPerPage: false
             savePublicReport: true
         }
         download {

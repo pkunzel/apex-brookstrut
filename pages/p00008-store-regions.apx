@@ -99,7 +99,7 @@ page 8 (
                               h.store_id in (select id from OOW_DEMO_STORES s where s.region_id = r.id)) sales_prior_30_days
                 from #OWNER#.OOW_DEMO_REGIONS r
                 ) ilv
-                  
+                order by 1
                 ```
         }
         layout {
@@ -129,7 +129,11 @@ page 8 (
         genAI {
             naturalLanguageSupport: true
         }
+        searchBar {
+            rowsPerPageSelector: true
+        }
         actionsMenu {
+            rowsPerPage: false
             savePublicReport: true
         }
         download {
@@ -203,6 +207,9 @@ page 8 (
             }
             layout {
                 sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
             }
             link {
                 target: {

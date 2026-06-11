@@ -3,7 +3,7 @@ theme universal-theme (
     themeNumber: 42
     baseTheme: ut-26.1
     style {
-        currentThemeStyle: @redwood-light-dark-header
+        currentThemeStyle: @brookstrut-iris
     }
     javaScript {
         fileUrls: [
@@ -53,6 +53,22 @@ theme universal-theme (
         filePrefix: #APEX_FILES#themes/theme_42/26.1/
         identifier: UNIVERSAL_THEME
     }
+
+    style brookstrut-iris (
+        name: Brookstrut Iris
+        css {
+            fileUrls: #APEX_FILES#libraries/oracle-fonts/oraclesans-apex#MIN#.css?v=#APEX_VERSION#
+        }
+        themeRollerAttributes {
+            inputParameterFileUrls: #THEME_FILES#less/theme/Iris.less
+            outputCssFileUrl: #THEME_DB_FILES#8325840930725678632.css
+            jsonConfig: "{\"classes\":[],\"vars\":{\"@g_Accent-Pillar\":\"sky\",\"@g_Nav_Style\":\"pillar\"},\"customCSS\":\"\",\"useCustomLess\":\"N\"}"
+        }
+        advanced {
+            endUserCanPick: true
+            accessibilityTested: true
+        }
+    )
 
     style redwood-light-dark-header (
         name: Redwood Light (dark header)

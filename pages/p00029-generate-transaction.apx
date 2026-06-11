@@ -243,8 +243,30 @@ page 29 (
             icon: fa-gear
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
         }
+
+        triggerAction native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode: :P29_TRANSACTION_ID := oow_demo_gen_data_pkg.generate_transaction;
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        triggerAction native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @transaction-details
+            }
+            execution {
+                sequence: 30
+            }
+        )
+
     )
 
     button reset (
@@ -298,42 +320,6 @@ page 29 (
             }
             warnOnUnsavedChanges: doNotCheck
         }
-    )
-
-    dynamicAction generate-sale (
-        name: generate sale
-        execution {
-            sequence: 10
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @generate-transaction
-        }
-
-        action native-execute-plsql-code (
-            action: executeServerSideCode
-            settings {
-                plsqlCode: :P29_TRANSACTION_ID := oow_demo_gen_data_pkg.generate_transaction;
-            }
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
-        action native-refresh (
-            action: refresh
-            affectedElements {
-                selectionType: region
-                region: @transaction-details
-            }
-            execution {
-                sequence: 30
-                fireOnInit: false
-            }
-        )
-
     )
 
     process generate-transaction (

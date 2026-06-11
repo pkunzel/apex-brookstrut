@@ -208,7 +208,7 @@ page 13 (
                       h.store_id = s.id and
                       p.ITEM_ID = h.PRODUCT_ID and
                       p.item_id = i.id
-                
+                order by 1
                 ```
         }
         layout {
@@ -253,6 +253,9 @@ page 13 (
             appearance {
                 formatMask: DD-MON-YYYY HH24:MI:SS
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column ID (
@@ -278,6 +281,9 @@ page 13 (
             appearance {
                 formatMask: FML999G999G999G999G990D00
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column PRODUCT (
@@ -288,6 +294,12 @@ page 13 (
             }
             layout {
                 sequence: 50
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -314,6 +326,9 @@ page 13 (
             appearance {
                 formatMask: 999G999G999G999G999G999G990
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column REGION (
@@ -324,6 +339,12 @@ page 13 (
             }
             layout {
                 sequence: 30
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -338,8 +359,14 @@ page 13 (
                 sequence: 100
                 columnAlignment: end
             }
+            accessibility {
+                valueIdentifiesRow: true
+            }
             appearance {
                 formatMask: FML999G999G999G999G990D00
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -351,6 +378,9 @@ page 13 (
             }
             layout {
                 sequence: 40
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -382,6 +412,9 @@ page 13 (
             layout {
                 sequence: 20
             }
+            accessibility {
+                valueIdentifiesRow: true
+            }
             link {
                 target: {
                     page: 36
@@ -392,6 +425,9 @@ page 13 (
                     action: resetPagination
                 }
                 linkText: #TRANSACTION_ID#
+            }
+            sorting {
+                sortable: false
             }
         )
 

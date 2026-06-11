@@ -60,8 +60,7 @@ page 11 (
                        (select count(*) from OOW_DEMO_SALES_HISTORY h where h.PRODUCT_ID = i.id ) units_sold,
                        (select count(*) from OOW_DEMO_STORE_PRODUCTS p where p.item_id = i.id) store_count
                 from "#OWNER#"."OOW_DEMO_ITEMS" i
-                  
-                
+                order by 1
                 ```
         }
         layout {
@@ -91,7 +90,11 @@ page 11 (
         genAI {
             naturalLanguageSupport: true
         }
+        searchBar {
+            rowsPerPageSelector: true
+        }
         actionsMenu {
+            rowsPerPage: false
             savePublicReport: true
         }
         download {
@@ -160,6 +163,9 @@ page 11 (
             layout {
                 sequence: 40
             }
+            accessibility {
+                valueIdentifiesRow: true
+            }
             source {
                 dataType: STRING
             }
@@ -175,6 +181,9 @@ page 11 (
             }
             layout {
                 sequence: 30
+            }
+            accessibility {
+                valueIdentifiesRow: true
             }
             link {
                 target: {

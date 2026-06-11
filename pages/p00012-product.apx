@@ -17,9 +17,6 @@ page 12 (
         cursorFocus: doNotFocusCursor
         warnOnUnsavedChanges: false
     }
-    javaScript {
-        functionAndGlobalVariableDeclaration: var htmldb_delete_message='"DELETE_CONFIRM_MSG"';
-    }
     security {
         pageAccessProtection: argumentsMustHaveChecksum
         formAutoComplete: false
@@ -49,7 +46,12 @@ page 12 (
 
     region product (
         name: Product
-        type: staticContent
+        type: form
+        source {
+            location: localDatabase
+            tableName: OOW_DEMO_ITEMS
+            includeRowidColumn: true
+        }
         layout {
             sequence: 10
             slot: contentBody
@@ -57,6 +59,14 @@ page 12 (
         appearance {
             template: @/blank-with-attributes
             templateOptions: #DEFAULT#
+        }
+        edit {
+            enabled: true
+            allowedOperations: [
+                add
+                update
+                delete
+            ]
         }
     )
 
@@ -68,9 +78,10 @@ page 12 (
             slot: regionBody
         }
         source {
-            type: databaseColumn
-            databaseColumn: ID
-            used: always
+            formRegion: @product
+            column: ID
+            dataType: number
+            primaryKey: true
         }
         security {
             sessionStateProtection: checksumRequiredSessionLevel
@@ -102,9 +113,9 @@ page 12 (
             maxLength: 255
         }
         source {
-            type: databaseColumn
-            databaseColumn: ITEM_DESC
-            used: always
+            formRegion: @product
+            column: ITEM_DESC
+            dataType: varchar2
         }
     )
 
@@ -132,9 +143,9 @@ page 12 (
             maxLength: 60
         }
         source {
-            type: databaseColumn
-            databaseColumn: ITEM_NAME
-            used: always
+            formRegion: @product
+            column: ITEM_NAME
+            dataType: varchar2
         }
     )
 
@@ -167,9 +178,9 @@ page 12 (
             cssClasses: mnw180
         }
         source {
-            type: databaseColumn
-            databaseColumn: ITEM_TYPE
-            used: always
+            formRegion: @product
+            column: ITEM_TYPE
+            dataType: varchar2
         }
     )
 
@@ -181,8 +192,6 @@ page 12 (
         }
         settings {
             minValue: 0
-            numberAlignment: end
-            virtualKeyboard: text
         }
         layout {
             sequence: 70
@@ -201,9 +210,9 @@ page 12 (
             maxLength: 4000
         }
         source {
-            type: databaseColumn
-            databaseColumn: MSRP
-            used: always
+            formRegion: @product
+            column: MSRP
+            dataType: number
         }
     )
 
@@ -220,9 +229,17 @@ page 12 (
             templateOptions: #DEFAULT#
         }
         behavior {
-            action: definedByDynamicAction
+            action: triggerAction
             executeValidations: false
         }
+
+        triggerAction native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+            }
+        )
+
     )
 
     button create (
@@ -261,11 +278,13 @@ page 12 (
             templateOptions: #DEFAULT#
         }
         behavior {
-            action: redirectUrl
-            targetUrl: javascript:apex.confirm(htmldb_delete_message,'DELETE');
             executeValidations: false
             warnOnUnsavedChanges: doNotCheck
             databaseAction: delete
+            requiresConfirmation: true
+        }
+        confirmation {
+            message: &APP_TEXT$DELETE_MSG!RAW.
         }
         serverSideCondition {
             type: itemIsNotNull
@@ -296,27 +315,6 @@ page 12 (
         }
     )
 
-    dynamicAction close-dialog (
-        name: close dialog
-        execution {
-            sequence: 10
-        }
-        when {
-            event: click
-            selectionType: button
-            button: @cancel
-        }
-
-        action native-dialog-cancel (
-            action: cancelDialog
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
-    )
-
     validation p12-item-name-not-null (
         name: P12_ITEM_NAME Not Null
         execution {
@@ -338,12 +336,8 @@ page 12 (
 
     process fetch-row-from-oow-demo-items (
         name: Fetch Row from OOW_DEMO_ITEMS
-        type: autoRowFetch
-        source {
-            tableName: OOW_DEMO_ITEMS
-            pkColumn: ID
-            pkItem: P12_ID
-        }
+        type: formInitialization
+        formRegion: @product
         execution {
             sequence: 10
             point: afterHeader
@@ -355,11 +349,10 @@ page 12 (
 
     process process-row-of-oow-demo-items (
         name: Process Row of OOW_DEMO_ITEMS
-        type: autoRowProcessing
+        type: formAutoRowProcessing
+        formRegion: @product
         target {
-            tableName: OOW_DEMO_ITEMS
-            pkColumn: ID
-            pkItem: P12_ID
+            returnPksAfterInsert: false
         }
         execution {
             sequence: 30

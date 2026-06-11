@@ -79,6 +79,7 @@ page 16 (
                 where flow_id = :app_id  and 
                 time_stamp > sysdate - to_number(:P16_SINCE,'9999999990.99999999999','NLS_NUMERIC_CHARACTERS=''.,''')
                 group by lower(userid)
+                order by 1
                 ```
         }
         layout {
@@ -102,7 +103,11 @@ page 16 (
             whenNoDataFound: No data found.
             whenMoreDataFound: This query returns more than #MAX_ROW_COUNT# rows, please filter your data to ensure complete results.
         }
+        searchBar {
+            rowsPerPageSelector: true
+        }
         actionsMenu {
+            rowsPerPage: false
             savePublicReport: true
         }
         download {
@@ -182,6 +187,9 @@ page 16 (
             layout {
                 sequence: 8
             }
+            accessibility {
+                valueIdentifiesRow: true
+            }
             appearance {
                 formatMask: SINCE
             }
@@ -243,6 +251,9 @@ page 16 (
             }
             layout {
                 sequence: 9
+            }
+            accessibility {
+                valueIdentifiesRow: true
             }
             source {
                 dataType: STRING

@@ -87,6 +87,7 @@ page 10020 (
                  where application_id = :APP_ID 
                 and (feature_identifier not in ('APPLICATION_ACCESS_CONTROL',  'APPLICATION_CONFIGURATION') or feature_identifier is null)
                 --and feature_identifier not in ('APPLICATION_ACCESS_CONTROL',  'APPLICATION_CONFIGURATION')
+                order by 1
                 ```
         }
         layout {
@@ -99,6 +100,13 @@ page 10020 (
         messages {
             whenNoDataFound: No data found.
             whenMoreDataFound: The maximum row count for this report is #MAX_ROW_COUNT# rows.  Please apply a filter to reduce the number of records in your query.
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            rowsPerPage: false
+            savePublicReport: true
         }
         advanced {
             savedReportMappingIdentifier: 18657016737753061240

@@ -84,8 +84,7 @@ page 3 (
                 from #OWNER#.OOW_DEMO_STORES s
                 where id = :P3_ID
                 ) x
-                
-                  
+                order by 1
                 ```
         }
         layout {
@@ -119,10 +118,13 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 30
+                sequence: 40
             }
             appearance {
                 formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -134,10 +136,13 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 90
+                sequence: 100
             }
             appearance {
                 formatMask: 999G999G999G999G999G999G990
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -149,7 +154,10 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 70
+                sequence: 80
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -161,7 +169,10 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 80
+                sequence: 90
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -173,10 +184,13 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 50
+                sequence: 60
             }
             appearance {
                 formatMask: FML999G999G999G999G990D00
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -188,10 +202,13 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 40
+                sequence: 50
             }
             appearance {
                 formatMask: FML999G999G999G999G990D00
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -203,10 +220,13 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 60
+                sequence: 70
             }
             appearance {
                 formatMask: FML999G999G999G999G990D00
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -218,7 +238,13 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 10
+                sequence: 20
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -230,10 +256,13 @@ page 3 (
                 alignment: center
             }
             layout {
-                sequence: 20
+                sequence: 30
             }
             appearance {
                 formatMask: fmDay, fmDD fmMonth, YYYY
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -359,6 +388,9 @@ page 3 (
                 sequence: 30
                 columnAlignment: end
             }
+            accessibility {
+                valueIdentifiesRow: true
+            }
             appearance {
                 formatMask: 999G999G999G999G999G990D00
             }
@@ -400,6 +432,9 @@ page 3 (
             }
             layout {
                 sequence: 20
+            }
+            accessibility {
+                valueIdentifiesRow: true
             }
             link {
                 target: {
@@ -584,35 +619,6 @@ page 3 (
             }
             warnOnUnsavedChanges: doNotCheck
         }
-    )
-
-    dynamicAction change-price (
-        name: Change price
-        execution {
-            sequence: 10
-        }
-        when {
-            selectionType: items
-            items: P3_ADD_ID
-        }
-
-        action native-set-value (
-            action: setValue
-            settings {
-                type: sqlQuery
-                sqlQuery: select msrp from OOW_DEMO_items where id = :P3_ADD_ID;
-                itemsToSubmit: P3_ADD_ID
-            }
-            affectedElements {
-                selectionType: items
-                items: P3_ADD_PRICE
-            }
-            execution {
-                sequence: 10
-                fireOnInit: false
-            }
-        )
-
     )
 
     computation p3-store-name (

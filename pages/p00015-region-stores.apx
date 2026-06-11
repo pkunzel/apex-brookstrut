@@ -64,7 +64,7 @@ page 15 (
                        s.region_id = r.id and
                        r.id = :P15_REGION_ID
                 group by s.region_id, REGION_NAME, s.STORE_NAME
-                
+                order by 1
                 ```
         }
         layout {
@@ -84,6 +84,13 @@ page 15 (
         }
         performance {
             maxRowsToProcess: 1000000
+        }
+        searchBar {
+            rowsPerPageSelector: true
+        }
+        actionsMenu {
+            rowsPerPage: false
+            savePublicReport: true
         }
         advanced {
             savedReportMappingIdentifier: 12010605336969372710
@@ -115,6 +122,9 @@ page 15 (
             layout {
                 sequence: 10
             }
+            accessibility {
+                valueIdentifiesRow: true
+            }
             source {
                 dataType: STRING
             }
@@ -130,6 +140,9 @@ page 15 (
             }
             layout {
                 sequence: 70
+            }
+            accessibility {
+                valueIdentifiesRow: true
             }
             source {
                 dataType: STRING
@@ -148,6 +161,9 @@ page 15 (
             layout {
                 sequence: 30
                 columnAlignment: end
+            }
+            accessibility {
+                valueIdentifiesRow: true
             }
             appearance {
                 formatMask: FML999G999G999G999G990D00
@@ -190,6 +206,9 @@ page 15 (
             layout {
                 sequence: 40
                 columnAlignment: end
+            }
+            accessibility {
+                valueIdentifiesRow: true
             }
             appearance {
                 formatMask: 999G999G999G999G999G999G990
@@ -282,7 +301,7 @@ page 15 (
                     (select region_name from oow_demo_regions r where r.id = s.region_id) CARD_TEXT
                 from "#OWNER#"."OOW_DEMO_STORES" s
                 where s.region_id = :P15_REGION_ID
-                  
+                order by 1
                 ```
         }
         layout {
@@ -321,6 +340,9 @@ page 15 (
             layout {
                 sequence: 170
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column CARD_TEXT (
@@ -332,6 +354,9 @@ page 15 (
             }
             layout {
                 sequence: 180
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -356,6 +381,9 @@ page 15 (
                 }
                 linkText: #CARD_TITLE#
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column ID (
@@ -367,6 +395,9 @@ page 15 (
             }
             layout {
                 sequence: 10
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -380,6 +411,9 @@ page 15 (
             layout {
                 sequence: 130
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column STORE_ID (
@@ -391,6 +425,9 @@ page 15 (
             }
             layout {
                 sequence: 40
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -404,6 +441,9 @@ page 15 (
             layout {
                 sequence: 110
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column STORE_LNG (
@@ -415,6 +455,9 @@ page 15 (
             }
             layout {
                 sequence: 120
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -428,6 +471,9 @@ page 15 (
             layout {
                 sequence: 140
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column STORE_OPEN_DATE2 (
@@ -440,6 +486,9 @@ page 15 (
             layout {
                 sequence: 150
             }
+            sorting {
+                sortable: false
+            }
         )
 
         column STORE_TYPE (
@@ -451,6 +500,9 @@ page 15 (
             }
             layout {
                 sequence: 60
+            }
+            sorting {
+                sortable: false
             }
         )
 
@@ -558,10 +610,7 @@ page 15 (
                 items: {
                     P15_REGION_ID: &P15_REGION_ID.
                 }
-                clearCache: [
-                    8
-                    RIR
-                ]
+                clearCache: 15
             }
             warnOnUnsavedChanges: doNotCheck
         }
