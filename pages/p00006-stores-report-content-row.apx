@@ -209,6 +209,9 @@ page 6 (
             state: STATUS_COLOR
             columnWidth: small
         }
+        performance {
+            lazyLoading: true
+        }
         pagination {
             type: scroll
             initialEntitiesCount: 15
@@ -216,6 +219,9 @@ page 6 (
         entityTitle {
             singular: Store
             plural: Stores
+        }
+        messages {
+            whenNoDataFound: No data found
         }
 
         column ID (
@@ -562,14 +568,8 @@ page 6 (
             icon: fa-undo
         }
         behavior {
-            action: redirectThisApp
-            target: {
-                page: 6
-                clearCache: [
-                    6
-                    RIR
-                ]
-            }
+            executeValidations: false
+            showProcessing: true
             warnOnUnsavedChanges: doNotCheck
         }
     )
@@ -608,6 +608,20 @@ page 6 (
         computation {
             type: staticValue
             staticValue: &APP_PAGE_ID.
+        }
+    )
+
+    process reset-page (
+        name: Reset Page
+        type: clearSessionState
+        execution {
+            sequence: 10
+        }
+        advanced {
+            executionMappingIdentifier: 148833722906279038
+        }
+        serverSideCondition {
+            whenButtonPressed: @reset-report
         }
     )
 

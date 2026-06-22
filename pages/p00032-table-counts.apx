@@ -82,6 +82,9 @@ page 32 (
                 t-Report--hideNoPagination
             ]
         }
+        performance {
+            lazyLoading: true
+        }
 
         column HIST_GEN_LOG (
             reportColumnQueryId: 1

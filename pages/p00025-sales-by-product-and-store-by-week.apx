@@ -95,11 +95,15 @@ page 25 (
             type: rowRangesXToY
         }
         performance {
+            lazyLoading: true
             maxRowsToProcess: 100000
         }
         messages {
             whenNoDataFound: No data found.
             whenMoreDataFound: This query returns more than #MAX_ROW_COUNT# rows, please filter your data to ensure complete results.
+        }
+        genAI {
+            naturalLanguageSupport: true
         }
         searchBar {
             rowsPerPageSelector: true

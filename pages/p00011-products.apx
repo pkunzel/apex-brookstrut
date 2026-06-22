@@ -81,6 +81,7 @@ page 11 (
             type: rowRangesXToY
         }
         performance {
+            lazyLoading: true
             maxRowsToProcess: 100000
         }
         messages {

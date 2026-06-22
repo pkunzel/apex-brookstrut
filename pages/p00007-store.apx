@@ -119,8 +119,8 @@ page 7 (
             alignment: left
         }
         lov {
-            type: sqlQuery
-            sqlQuery: select region_name, id from oow_demo_regions order by 1
+            type: sharedComponent
+            lov: @select-oow-regions
             nullDisplayValue: - Select Value -
         }
         layout {
@@ -220,13 +220,8 @@ page 7 (
             showControls: movingOnly
         }
         lov {
-            type: sqlQuery
-            sqlQuery:
-                ```sql
-                select item_name, id
-                from OOW_DEMO_items i
-                order by upper(item_name)
-                ```
+            type: sharedComponent
+            lov: @select-oow-demo-items
         }
         layout {
             sequence: 130

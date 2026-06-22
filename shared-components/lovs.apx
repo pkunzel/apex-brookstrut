@@ -323,6 +323,35 @@ lov sales-history-navigation (
 
 )
 
+lov select-oow-demo-items (
+    name: SELECT_OOW_DEMO_ITEMS
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            select item_name, id
+            from OOW_DEMO_items i
+            order by upper(item_name)
+            ```
+    }
+    columnMapping {
+        return: ID
+        display: ITEM_NAME
+    }
+)
+
+lov select-oow-regions (
+    name: SELECT_OOW_REGIONS
+    source {
+        type: sqlQuery
+        sqlQuery: select region_name, id from oow_demo_regions order by 1
+    }
+    columnMapping {
+        return: ID
+        display: REGION_NAME
+    }
+)
+
 lov store-type (
     name: STORE TYPE
     source {

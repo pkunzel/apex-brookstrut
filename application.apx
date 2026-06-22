@@ -2,6 +2,9 @@ app BROOKSTRUT (
     name: Brookstrut Sample App
     version: 26.1.1
     group: @sample-applications
+    genAI {
+        service: @openai
+    }
     logo {
         type: text
         text: Brookstrut Sample App
